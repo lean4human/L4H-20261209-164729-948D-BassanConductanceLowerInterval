@@ -9,5 +9,36 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-164729-948D-BassanConductanceLowerInterval",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a nonempty proper vertex subset $S$ of $G$, write $S^c=V(G)\\setminus S$ and let $e_G(S,S^c)$ count the edges with one endpoint on each side. Define\n\n$$\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v),\\qquad h_G(S)=\\frac{e_G(S,S^c)}{\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(S^c)\\}}.$$\n\nThe conductance of the graph is\n\n$$h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)}h_G(S).$$\n\nDoes every such graph satisfy $h_G\\notin\\left(\\frac{2}{3},\\frac{5}{7}\\right)$?",
+          "title": "Bassan–Simon–Skerman–Spiro Question 1.7 on the conductance gap (2/3, 5/7)",
+          "value": "The endpoints are attained by $K_4$ and by $K_5$ with one edge deleted, respectively. Excluding the open interval would show that no graph has a conductance strictly between these attained values."
+        },
+        "zh": {
+          "statement": "对图 $G$ 的任意非空真顶点子集 $S$，记 $S^c=V(G)\\setminus S$，令 $e_G(S,S^c)$ 表示两端分别落在割两侧的边数。定义\n\n$$\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v),\\qquad h_G(S)=\\frac{e_G(S,S^c)}{\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(S^c)\\}}.$$\n\n图的电导率定义为\n\n$$h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)}h_G(S).$$\n\n是否每个这样的图都满足 $h_G\\notin\\left(\\frac{2}{3},\\frac{5}{7}\\right)$？",
+          "title": "Bassan、Simon、Skerman 与 Spiro 问题 1.7 的图电导率空缺（开区间 2/3 到 5/7）",
+          "value": "$K_4$ 的电导率为左端点，删去一条边的 $K_5$ 的电导率为右端点。若能排除这个开区间，就可确定这两个已实现的值之间没有其他可能的图电导率。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Michal Bassan",
+          "Dániel G. Simon",
+          "Fiona Skerman",
+          "Sam Spiro"
+        ],
+        "locator": "§1, p. 4, Question 1.7, first interval (2/3, 5/7). Definition in §1, p. 1.",
+        "path": "README.md",
+        "prior_credit": "The paper reports computations for graphs on at most ten vertices and gives examples attaining each endpoint on p. 4. Its Proposition 1.6 proves the gap (3/4, 1). TrureTuring’s pinned theorem proves the gap (5/7, 3/4) in the other subquestion of Question 1.7.",
+        "revision": "12e6fcd90e6c9d8d42749c766461e4c337191ded",
+        "sha256": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2"
+      },
+      "state": "preparing",
+      "target_digest": "baafebbb6850c5ff67919c517243531096f870e5884212cefbebc12b7e8a5b95"
+    }
+  }
 }
