@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A one-vertex simple graph has degree zero, and the empty graph has no nontrivial cut. Disconnected graphs with positive degrees are included.",
+      "clause": "graph-domain",
+      "conclusion": "The implication requires interval exclusion for every graph in the stated domain, independently of its labeling.",
+      "definitions": "Every finite vertex set of order n can be labeled by Fin n, preserving adjacency, degrees and cut counts.",
+      "dependencies": "Mathlib SimpleGraph supplies symmetric adjacency, looplessness and degree. Adjacency on a finite graph can be made decidable classically.",
+      "hypotheses": "Positive degree at every vertex is equivalent to having no isolated vertices. The order bound ensures the paper’s minimizing family is defined.",
+      "nonvacuity": "The graph consisting of a single edge on Fin 2 satisfies the size and degree assumptions and has a nontrivial cut.",
+      "quantifiers": "The target quantifies over every order n and every simple graph on Fin n, with any decision instance for adjacency.",
+      "scope_and_credit": "The domain comes from the definition on pp. 1–2 of Bassan, Simon, Skerman and Spiro, and applies to their Question 1.7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty and full subsets are excluded. Singleton sides are included when their opposite side is nonempty.",
+      "clause": "nontrivial-cut",
+      "conclusion": "The paired nonempty predicates select precisely the subsets over which the manuscript takes the minimum.",
+      "definitions": "Finset complement is relative to all vertices in Fin n, so nonemptiness of the complement is exactly properness.",
+      "dependencies": "The finite vertex type supplies the universal finset and complement, so finite and set-based cut descriptions agree.",
+      "hypotheses": "The graph order is at least two, and every vertex on either side of an eligible split has positive degree.",
+      "nonvacuity": "A singleton and its complement give an eligible split as soon as the order is at least two.",
+      "quantifiers": "The witness S and each competitor T range over all finite vertex subsets, with both sides required to be nonempty.",
+      "scope_and_credit": "The nontrivial cut restriction is the ordinary conductance definition on p. 1 of the four authors’ paper.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A cut separating whole components can have zero crossing edges. Internal edges contribute zero to the crossing count.",
+      "clause": "crossing-edges",
+      "conclusion": "The cardinality is precisely the numerator e_G(S,S^c) in the manuscript and the definition on p. 1.",
+      "definitions": "Filtering the product by adjacency counts each undirected crossing edge exactly once, using the endpoint in S first.",
+      "dependencies": "Finset product, filter and cardinality use decidable adjacency. Graph symmetry makes the count independent of the chosen side name.",
+      "hypotheses": "The two endpoint sets are disjoint and exhaustive, and adjacency describes an undirected simple graph.",
+      "nonvacuity": "In the graph with one edge, a singleton cut has one ordered crossing pair and hence crossing count one.",
+      "quantifiers": "For each split the numerator ranges over all ordered pairs with first endpoint in S and second in its complement.",
+      "scope_and_credit": "The physical edge count is the ordinary cut numerator described by the paper on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton the sum equals its sole vertex degree. The empty-side sum is zero and such sides are excluded from the target.",
+      "clause": "side-volume",
+      "conclusion": "The Lean sum agrees with the manuscript’s degree sum and supplies the two volumes used by the cut ratio.",
+      "definitions": "The volume is a natural-valued sum of degrees in the full graph G, with each degree indexed by its vertex in S.",
+      "dependencies": "Mathlib degree and Finset summation define the finite degree sum used on each side of the cut.",
+      "hypotheses": "For each nonempty side, at least one summand is positive under the positive-degree assumption.",
+      "nonvacuity": "The one-edge graph gives volume one for each of its singleton sides, so the construction is meaningful for an allowed graph.",
+      "quantifiers": "For any side S the sum ranges over all v in S exactly once. The denominator repeats this definition on the complementary side.",
+      "scope_and_credit": "The volume definition is the one used by Bassan, Simon, Skerman and Spiro on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal side volumes give the same denominator, and a zero crossing count gives zero when the denominator is positive.",
+      "clause": "cut-ratio",
+      "conclusion": "The ratio therefore gives the exact value h_G(S) from the paper at every cut tested by the proposition.",
+      "definitions": "The crossing count is divided by the smaller of the two degree sums after casting the natural values into the rationals.",
+      "dependencies": "The formula uses the two fixed counting definitions and Mathlib rational division and order, with exact arithmetic.",
+      "hypotheses": "Both sides are nonempty and every vertex has positive degree, so the denominator is strictly positive.",
+      "nonvacuity": "The two singleton sides of a one-edge graph both have volume one and yield a ratio of one.",
+      "quantifiers": "The same rational ratio is evaluated on each eligible witness or competitor cut, with its own two side volumes.",
+      "scope_and_credit": "The minimum of the two side volumes is the paper’s ordinary conductance normalization on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The inequality allows tied minimizing cuts, and any tied minimizer has the same rational value.",
+      "clause": "attained-minimum",
+      "conclusion": "The ratio at any such S equals h_G. Hence excluding a forbidden minimizing witness excludes that value for the graph.",
+      "definitions": "The attained minimum over the finite nonempty family of nontrivial cuts is characterized by the universal comparison against T.",
+      "dependencies": "Finite subsets of Fin n form a finite family. The rational order is total and preserves the exact comparison of cut fractions.",
+      "hypotheses": "The graph size supplies an eligible cut and positive degrees make each compared ratio defined as in the paper.",
+      "nonvacuity": "There is at least one cut, and minimizing a rational-valued function on this finite family attains the minimum.",
+      "quantifiers": "An eligible S represents the minimum precisely when its cut ratio is at most that of every eligible T.",
+      "scope_and_credit": "The quantification formalizes the minimum in the authors’ p. 1 graph conductance definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are allowed. The paper reports K4 at two thirds and K5 with one edge deleted at five sevenths.",
+      "clause": "lower-open-gap",
+      "conclusion": "The negated existential captures the affirmative answer to the first interval of Question 1.7. A witness satisfying all clauses would refute that answer.",
+      "definitions": "Membership in the lower open interval means exactly that the attained rational minimum is greater than two thirds and less than five sevenths.",
+      "dependencies": "The exclusion uses the frozen cut definitions and exact rational comparisons. Fig. 1 gives computational evidence at small orders.",
+      "hypotheses": "The witness carries both nontrivial split requirements and the comparison with every eligible cut.",
+      "nonvacuity": "The bounds are ordered, the eligible graph and cut families are inhabited, and the endpoints illustrate the strict inequalities.",
+      "quantifiers": "For every eligible graph the proposition denies the existence of a minimum-attaining cut whose value satisfies both strict inequalities.",
+      "scope_and_credit": "Bassan, Simon, Skerman and Spiro ask about this interval on p. 4. TrureTuring treats the upper interval and Proposition 1.6 treats values strictly between three quarters and one.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "ce28339873c47f8456b3ca01a7f38fcb7ad362a8cd6c8b5c71e22ba9d8568080",
+  "repository": "lean4human/L4H-20261209-164729-948D-BassanConductanceLowerInterval",
+  "reviewer_operation": "site-review-N8NuA0id2RTj5PrXMEuq9pRj-0c-t3D7H_E5PBBefWo",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The clause anchors account for the full lower-interval statement in the frozen README, including the graph domain, the nonempty proper split and complement, the cross-edge count, the degree-sum volumes, the normalized cut ratio, the attained minimum, and the two strict bounds. These agree with the definition on pp. 1–2 and the first interval in Question 1.7 on p. 4 of the fixed paper. Labeling by Fin n preserves all cut values, and the finite cut family has an attained rational minimum. The negated witness is therefore equivalent to the stated universal exclusion. Proposition 1.6 and the pinned TrureTuring declaration receive credit for their respective distinct ranges.",
+  "source_digest": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2",
+  "target_id": "proposition"
+}

@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "$G$ is a finite simple graph with at least two vertices and no isolated vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    2 ≤ n → (∀ v, 0 < G.degree v) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a nonempty proper vertex subset $S$ of $G$, write $S^c=V(G)\\setminus S$",
+      "id": "nontrivial-cut",
+      "lean_fragment": "¬ ∃ S : Finset (Fin n),\n      S.Nonempty ∧ Sᶜ.Nonempty",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $e_G(S,S^c)$ count the edges with one endpoint on each side.",
+      "id": "crossing-edges",
+      "lean_fragment": "((S ×ˢ Sᶜ).filter fun p => G.Adj p.1 p.2).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v)",
+      "id": "side-volume",
+      "lean_fragment": "∑ v ∈ S, G.degree v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_G(S)=\\frac{e_G(S,S^c)}{\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(S^c)\\}}",
+      "id": "cut-ratio",
+      "lean_fragment": "(bassanConductanceCrossing G S : ℚ) /\n    (min (bassanConductanceVolume G S) (bassanConductanceVolume G Sᶜ) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)}h_G(S).",
+      "id": "attained-minimum",
+      "lean_fragment": "(∀ T : Finset (Fin n), T.Nonempty → Tᶜ.Nonempty →\n        bassanConductanceRatio G S ≤ bassanConductanceRatio G T)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such graph satisfy $h_G\\notin\\left(\\frac{2}{3},\\frac{5}{7}\\right)$?",
+      "id": "lower-open-gap",
+      "lean_fragment": "(2 / 3 : ℚ) < bassanConductanceRatio G S ∧\n      bassanConductanceRatio G S < (5 / 7 : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-12e6fcd90e6c9d8d42749c766461e4c337191ded",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes the first interval of Question 1.7 by excluding a rational minimum attained by a nontrivial cut in that interval.",
+      "credit": "Michal Bassan, Dániel G. Simon, Fiona Skerman and Sam Spiro raised Question 1.7. The pinned TrureTuring theorem settles the second interval. The paper’s Proposition 1.6 proves the gap strictly between three quarters and one.",
+      "motivation": "The source reports attained conductances at two thirds and five sevenths and asks whether any attainable value lies strictly between them.",
+      "statement": "For a nonempty proper vertex subset $S$ of $G$, write $S^c=V(G)\\setminus S$ and let $e_G(S,S^c)$ count the edges with one endpoint on each side. Define\n\n$$\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v),\\qquad h_G(S)=\\frac{e_G(S,S^c)}{\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(S^c)\\}}.$$\n\nThe conductance of the graph is\n\n$$h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)}h_G(S).$$\n\nDoes every such graph satisfy $h_G\\notin\\left(\\frac{2}{3},\\frac{5}{7}\\right)$?",
+      "title": "Bassan–Simon–Skerman–Spiro Question 1.7 on the conductance gap (2/3, 5/7)"
+    },
+    "zh": {
+      "contribution": "冻结命题形式化问题 1.7 的第一个区间，用有限顶点割上的有理最小值刻画图电导率，并断言该最小值避开该开区间。",
+      "credit": "问题 1.7 由 Michal Bassan、Dániel G. Simon、Fiona Skerman 和 Sam Spiro 提出。固定 TrureTuring 定理解决第二个区间，论文命题 1.6 排除四分之三与一之间的开区间。",
+      "motivation": "论文第 4 页给出电导率达到三分之二和七分之五的图，并问这两个值之间是否还有可能的电导率。",
+      "statement": "对图 $G$ 的任意非空真顶点子集 $S$，记 $S^c=V(G)\\setminus S$，令 $e_G(S,S^c)$ 表示两端分别落在割两侧的边数。定义\n\n$$\\operatorname{vol}_G(S)=\\sum_{v\\in S}\\deg_G(v),\\qquad h_G(S)=\\frac{e_G(S,S^c)}{\\min\\{\\operatorname{vol}_G(S),\\operatorname{vol}_G(S^c)\\}}.$$\n\n图的电导率定义为\n\n$$h_G=\\min_{\\varnothing\\ne S\\subsetneq V(G)}h_G(S).$$\n\n是否每个这样的图都满足 $h_G\\notin\\left(\\frac{2}{3},\\frac{5}{7}\\right)$？",
+      "title": "Bassan、Simon、Skerman 与 Spiro 问题 1.7 的图电导率空缺（开区间 2/3 到 5/7）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-164729-948D-BassanConductanceLowerInterval",
+  "review_scope": {
+    "boundary_cases": "The empty vertex set lacks an eligible cut, singleton graphs cannot meet positive degree, and cuts with empty sides are excluded. Disconnected graphs with positive degrees have a zero cut ratio. Both endpoints remain allowed.",
+    "correspondence": {
+      "conclusion": "Every such graph has no minimum cut ratio strictly between two thirds and five sevenths. Both endpoints are admissible values.",
+      "correspondence": "Fin n labels arbitrary finite vertex sets. A nonempty cut and complement implement a nonempty proper subset. The universal weak comparison with other eligible cuts implements the finite minimum.",
+      "definitions": "Use an undirected finite simple graph, complementary cuts, a crossing edge count, two degree sums, their smaller value, and a minimum over nontrivial cuts.",
+      "hypotheses": "The vertex set has at least two elements to admit a nontrivial cut, and the graph has no isolated vertices. Connectivity and regularity are unrestricted.",
+      "reviewer": "site-review-N8NuA0id2RTj5PrXMEuq9pRj-0c-t3D7H_E5PBBefWo",
+      "scope": "Question 1.7 asks about a union of two open intervals. This target retains its first interval. The second interval and Proposition 1.6 have separate fixed coordinates.",
+      "source_statement": "The first open interval in Question 1.7 on p. 4, using the conductance definition on pp. 1–2 of arXiv:2612.13221v1."
+    },
+    "dependencies": "The target uses Mathlib rational order, finite sets and simple graph degree operations. The source correspondence uses finite minimizer existence and relabeling invariance of each cut count and degree sum.",
+    "domains": "The target ranges over natural vertex counts, simple graphs on Fin n, and finite subsets of Fin n. Ratios and endpoints are exact rationals.",
+    "nonvacuity": "The single-edge graph passes both graph hypotheses and has eligible cuts. Each admissible graph has a nonempty finite family of positive-denominator cuts, so a minimum is attained.",
+    "preparer": "site-publication-12e6fcd90e6c9d8d42749c766461e4c337191ded",
+    "reviewer": "site-review-N8NuA0id2RTj5PrXMEuq9pRj-0c-t3D7H_E5PBBefWo",
+    "source_sha256": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2",
+    "target_digest": "baafebbb6850c5ff67919c517243531096f870e5884212cefbebc12b7e8a5b95"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Michal Bassan",
+      "Dániel G. Simon",
+      "Fiona Skerman",
+      "Sam Spiro"
+    ],
+    "locator": "§1, p. 4, Question 1.7, first interval (2/3, 5/7). Definition in §1, p. 1.",
+    "path": "README.md",
+    "prior_credit": "The paper reports computations for graphs on at most ten vertices and gives examples attaining each endpoint on p. 4. Its Proposition 1.6 proves the gap (3/4, 1). TrureTuring’s pinned theorem proves the gap (5/7, 3/4) in the other subquestion of Question 1.7.",
+    "revision": "12e6fcd90e6c9d8d42749c766461e4c337191ded",
+    "sha256": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2"
+  },
+  "source_digest": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2",
+  "sources": {
+    "README.md": {
+      "sha256": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.Order.Field.Rat\nimport Mathlib.Combinatorics.SimpleGraph.DegreeSum\n\nopen Finset\nopen scoped BigOperators\n\n/-- The sum of the degrees of the vertices in `S`. -/\ndef bassanConductanceVolume {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (S : Finset (Fin n)) : ℕ :=\n  ∑ v ∈ S, G.degree v\n\n/-- Each crossing edge is counted once, with its first endpoint in `S`. -/\ndef bassanConductanceCrossing {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (S : Finset (Fin n)) : ℕ :=\n  ((S ×ˢ Sᶜ).filter fun p => G.Adj p.1 p.2).card\n\n/-- The cut ratio, evaluated on nonempty proper vertex subsets in the target. -/\ndef bassanConductanceRatio {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (S : Finset (Fin n)) : ℚ :=\n  (bassanConductanceCrossing G S : ℚ) /\n    (min (bassanConductanceVolume G S) (bassanConductanceVolume G Sᶜ) : ℚ)\n\n/-- The lower interval in Question 1.7 of arXiv:2612.13221v1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin n)) [DecidableRel G.Adj],\n    2 ≤ n → (∀ v, 0 < G.degree v) →\n    ¬ ∃ S : Finset (Fin n),\n      S.Nonempty ∧ Sᶜ.Nonempty ∧\n      (∀ T : Finset (Fin n), T.Nonempty → Tᶜ.Nonempty →\n        bassanConductanceRatio G S ≤ bassanConductanceRatio G T) ∧\n      (2 / 3 : ℚ) < bassanConductanceRatio G S ∧\n      bassanConductanceRatio G S < (5 / 7 : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "baafebbb6850c5ff67919c517243531096f870e5884212cefbebc12b7e8a5b95"
+  },
+  "target_id": "proposition"
+}
