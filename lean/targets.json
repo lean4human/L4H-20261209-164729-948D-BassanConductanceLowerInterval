@@ -24,6 +24,30 @@
           "value": "$K_4$ 的电导率为左端点，删去一条边的 $K_5$ 的电导率为右端点。若能排除这个开区间，就可确定这两个已实现的值之间没有其他可能的图电导率。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty vertex set lacks an eligible cut, singleton graphs cannot meet positive degree, and cuts with empty sides are excluded. Disconnected graphs with positive degrees have a zero cut ratio. Both endpoints remain allowed.",
+        "correspondence": {
+          "conclusion": "Every such graph has no minimum cut ratio strictly between two thirds and five sevenths. Both endpoints are admissible values.",
+          "correspondence": "Fin n labels arbitrary finite vertex sets. A nonempty cut and complement implement a nonempty proper subset. The universal weak comparison with other eligible cuts implements the finite minimum.",
+          "definitions": "Use an undirected finite simple graph, complementary cuts, a crossing edge count, two degree sums, their smaller value, and a minimum over nontrivial cuts.",
+          "hypotheses": "The vertex set has at least two elements to admit a nontrivial cut, and the graph has no isolated vertices. Connectivity and regularity are unrestricted.",
+          "reviewer": "site-review-N8NuA0id2RTj5PrXMEuq9pRj-0c-t3D7H_E5PBBefWo",
+          "scope": "Question 1.7 asks about a union of two open intervals. This target retains its first interval. The second interval and Proposition 1.6 have separate fixed coordinates.",
+          "source_statement": "The first open interval in Question 1.7 on p. 4, using the conductance definition on pp. 1–2 of arXiv:2612.13221v1."
+        },
+        "dependencies": "The target uses Mathlib rational order, finite sets and simple graph degree operations. The source correspondence uses finite minimizer existence and relabeling invariance of each cut count and degree sum.",
+        "domains": "The target ranges over natural vertex counts, simple graphs on Fin n, and finite subsets of Fin n. Ratios and endpoints are exact rationals.",
+        "evidence": {
+          "audit_sha256": "ad29bb97e9c4a6e5f1892dec0d3a44057f822a243293cb7ff8e8f7d56c221cb6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "ce28339873c47f8456b3ca01a7f38fcb7ad362a8cd6c8b5c71e22ba9d8568080"
+        },
+        "nonvacuity": "The single-edge graph passes both graph hypotheses and has eligible cuts. Each admissible graph has a nonempty finite family of positive-denominator cuts, so a minimum is attained.",
+        "preparer": "site-publication-12e6fcd90e6c9d8d42749c766461e4c337191ded",
+        "reviewer": "site-review-N8NuA0id2RTj5PrXMEuq9pRj-0c-t3D7H_E5PBBefWo",
+        "source_sha256": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2",
+        "target_digest": "baafebbb6850c5ff67919c517243531096f870e5884212cefbebc12b7e8a5b95"
+      },
       "source": {
         "authors": [
           "Michal Bassan",
@@ -37,7 +61,7 @@
         "revision": "12e6fcd90e6c9d8d42749c766461e4c337191ded",
         "sha256": "afc33f8b92f676a1b3cfec57f583ebb0c8854324af3ebd4951e2e98f95d2cfd2"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "baafebbb6850c5ff67919c517243531096f870e5884212cefbebc12b7e8a5b95"
     }
   }
